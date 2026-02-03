@@ -1,0 +1,329 @@
+:root {
+  --chaos-red: #ff4d4d;
+  --chaos-blue: #4d79ff;
+  --chaos-yellow: #ffcc00;
+  --chaos-dark: #1a1a1a;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--chaos-dark);
+  color: white;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Chaos Animations */
+@keyframes flicker {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Theme Classes */
+/* --- Dynamic Animated Themes --- */
+
+/* 1. Magma (Fire) */
+.theme-fire {
+  background: linear-gradient(-45deg, #8B0000, #FF4500, #FFD700, #800000);
+  background-size: 400% 400%;
+  animation: bg-shift 8s ease infinite;
+}
+
+/* 2. Ocean (Water, Ice) */
+.theme-water, .theme-ice {
+  background: linear-gradient(180deg, #001f3f, #0074D9, #7FDBFF);
+  background-size: 400% 400%;
+  animation: wave-vertical 6s ease-in-out infinite;
+}
+
+/* 3. Forest (Grass, Bug) */
+.theme-grass, .theme-bug {
+  background: linear-gradient(135deg, #006400, #228B22, #32CD32, #9ACD32);
+  background-size: 300% 300%;
+  animation: bg-pulse 10s ease infinite;
+}
+
+/* 4. Storm (Electric) */
+.theme-electric {
+  background: repeating-linear-gradient(90deg, #000 0%, #000 10%, #FFD700 10%, #FFD700 12%);
+  background-size: 200% 100%;
+  animation: electric-slide 1s linear infinite;
+}
+
+/* 5. Nebula (Psychic, Ghost, Fairy, Poison) */
+.theme-psychic, .theme-ghost, .theme-fairy, .theme-poison {
+  background: radial-gradient(circle, #4B0082, #800080, #FF1493, #000000);
+  background-size: 200% 200%;
+  animation: swirl 15s linear infinite;
+}
+
+/* 6. Earth (Ground, Rock, Fighting) */
+.theme-ground, .theme-rock, .theme-fighting {
+  background: linear-gradient(30deg, #3E2723, #795548, #D7CCC8, #5D4037);
+  background-size: 300% 300%;
+  animation: bg-shift 20s ease infinite;
+}
+
+/* 7. Sky (Flying, Dragon) */
+.theme-flying, .theme-dragon {
+  background: linear-gradient(to top, #2c3e50, #4ca1af);
+  background-size: 100% 300%;
+  animation: sky-pan 10s ease-in-out infinite alternate;
+}
+
+/* 8. Metallic (Steel, Normal) */
+.theme-steel, .theme-normal {
+  background: linear-gradient(120deg, #2c3e50, #bdc3c7, #2c3e50);
+  background-size: 200% 200%;
+  animation: shine 5s linear infinite;
+}
+
+/* 9. Unknown/Default */
+.theme-unknown, .theme-default {
+  background: radial-gradient(circle, #1a1a1a, #000000);
+}
+
+
+/* --- Animations --- */
+
+@keyframes bg-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes wave-vertical {
+  0% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 50% 0%; }
+}
+
+@keyframes bg-pulse {
+  0% { background-size: 300% 300%; }
+  50% { background-size: 350% 350%; }
+  100% { background-size: 300% 300%; }
+}
+
+@keyframes electric-slide {
+  from { background-position: 0 0; }
+  to { background-position: 100% 0; }
+}
+
+@keyframes swirl {
+  0% { background-position: 0% 0%; filter: hue-rotate(0deg); }
+  50% { background-position: 100% 100%; filter: hue-rotate(90deg); }
+  100% { background-position: 0% 0%; filter: hue-rotate(0deg); }
+}
+
+@keyframes sky-pan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+.chaos-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+  position: relative;
+}
+
+/* Pokemon Display */
+.pokemon-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pokemon-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter 0.5s ease,
+    transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.silhouette {
+  filter: brightness(0) invert(0);
+  transform: scale(0.9);
+}
+
+.revealed {
+  filter: brightness(1) contrast(100%);
+  transform: scale(1.1);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* UI Elements */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  text-align: center;
+}
+
+.thick-button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s, background 0.2s;
+  margin-top: 20px;
+}
+
+.thick-button:active {
+  transform: scale(0.95);
+  background: #eee;
+}
+
+.input-area {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 80%;
+  max-width: 400px;
+}
+
+.chaos-input {
+  padding: 15px;
+  font-size: 1.2rem;
+  border: 3px solid white;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  outline: none;
+}
+
+.chaos-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffcc00;
+}
+
+.score-display {
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 10px;
+}
+
+.leaderboard {
+  margin-top: 20px;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.lb-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lb-rank {
+  color: #ffcc00;
+  margin-right: 10px;
+}
+.lb-name {
+  flex-grow: 1;
+}
+.lb-score {
+  font-weight: bold;
+}

@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace; /* Retro/Hacker vibe */
+  color: #ffffff;
+}
+
+.app {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  gap: 24px;
+  background-image: url('/assets/background2.jpg');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* Dark Overlay for readability */
+.app::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* 60% opacity black overlay */
+  z-index: 1; /* Overlay layer */
+}
+
+/* Ensure all interactive elements are above grid/overlay */
+.glow-container,
+.content,
+.start-button,
+.app > div {
+  position: relative;
+  z-index: 10; /* Interaction layer */
+}
+
+.glow-container {
+  position: relative;
+  width: 250px; /* Constrained size for the Pokeball */
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.chaos-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px #ff0055);
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
+
+.title {
+  font-size: 2em;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 2px 2px #ff0055;
+  position: relative;
+}
+
+.description {
+  font-size: 0.9em;
+  text-align: center;
+  color: #aaaaaa;
+  max-width: 80%;
+  line-height: 1.4;
+}
+
+.start-button {
+  background: linear-gradient(90deg, #ff0055, #ff5500);
+  color: #ffffff;
+  border: none;
+  padding: 12px 32px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border-radius: 4px; /* Sharper edges for chaos theme */
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.start-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 0, 85, 0.8);
+}
+
+.start-button:active {
+  transform: scale(0.95);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0% { transform: scale(1); filter: drop-shadow(0 0 10px #ff0055); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 25px #ff0055); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 10px #ff0055); }
+}
+
+.footer {
+  position: absolute;
+  bottom: 20px;
+  color: #444;
+  font-size: 0.7em;
+}
